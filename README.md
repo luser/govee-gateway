@@ -127,3 +127,5 @@ The console output depends on the verbosity level selected (see above). A higher
 
 ## Status
 At this point the system does what I need, although I am not hundred percent confident that the battery status field is really correct. Since there is no official documentation, all I can do is monitor it, and potentially come back and correct it.
+
+Changes to handle taken GVH5075 from: https://github.com/wcbonner/GoveeBTTempLogger/blob/master/goveebttemplogger.cpp

@@ -4,6 +4,8 @@
 #include <bluetooth/bluetooth.h>
 #include <bluetooth/hci.h>
 #include <bluetooth/hci_lib.h>
+#include <stdint.h>
+#include <vector>
 
 #define ANSI_BOLD          "\x1b[1m"  /**< Console color definiton */
 #define ANSI_COLOR_RED     "\x1b[31m" /**< Console color definiton */
@@ -22,9 +24,8 @@ class BLEPacket {
 public:
   //! info packet structure
   typedef struct {
-    char	length;
     char	type;
-    char  data[50];
+    std::vector<uint8_t>  data;
   } t_adStructure;
 
   bdaddr_t bdaddr;

@@ -1,9 +1,11 @@
 #ifndef __Govee_logger_H
 #define __Govee_logger_H
 
+#include <stdint.h>
 #include <string>
 #include <map>
 #include <queue>
+#include <vector>
 
 #include <iostream>
 #include <iomanip>    // for setprecision
@@ -79,7 +81,7 @@ class Govee_logger
     Govee_logger(const char* iniFileName);
 
 		// log data
-    void logData(const BLEPacket* bp, const char* data);
+    void logData(const BLEPacket* bp, const std::vector<uint8_t>& data);
 };
 
 #endif // __Govee_lo

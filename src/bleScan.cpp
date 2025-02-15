@@ -132,14 +132,10 @@ bool BLEScan::scan(BLEPacket *packet)
             std::cout << "data length is longer than packet length. " << int(data_len) << " + 1 > " << info->length << std::endl;
             data_error = true;
           } else {
-            packet->adStructure_data.length = static_cast<int>(data_len);
             packet->adStructure_data.type = char(*(info->data + current_offset + 1));
 
-            packet->adStructure_data.type = *(info->data + current_offset + 1);
-            for (auto index = 0; index < char(data_len)-1; index++)
-            {
-              packet->adStructure_data.data[index] = char((info->data + current_offset + 2)[index]);
-            }
+            const uint8_t* data = info->data + current_offset + 2;
+            packet->adStructure_data.data.assign(data, data + data_len - 1);
 
             packet->adStructures.insert(std::make_pair(packet->adStructure_data.type, packet->adStructure_data));
           }

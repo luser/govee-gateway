@@ -258,7 +258,7 @@ Govee_logger::Govee_logger(const char* iniFileName)
   initialized=true;
 }
 
-void Govee_logger::logData(const BLEPacket *bp, const char* data)
+void Govee_logger::logData(const BLEPacket *bp, const std::vector<uint8_t>& data)
 {
   if (initialized)    // check if the logger has been intialized
   {

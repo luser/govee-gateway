@@ -126,7 +126,7 @@ void BLEPacket::printInfo(int debugLevel)
         while (it!=adStructures.end())
         {
           int infotype = it->first;
-          co <<  std::dec << std::setw(2) << std::setfill(' ') << int(it->second.length) <<" octets: " << std::hex << std::setw(2) << std::setfill('0') << infotype << " - ";
+          co <<  std::dec << std::setw(2) << std::setfill(' ') << int(it->second.data.size()) <<" octets: " << std::hex << std::setw(2) << std::setfill('0') << infotype << " - ";
           co << ANSI_COLOR_MAGENTA;
           switch (infotype)
           {
@@ -144,7 +144,7 @@ void BLEPacket::printInfo(int debugLevel)
             break;
             case 0x09: // complete local name
             co << "Name: " << ANSI_COLOR_BLUE;
-            for (auto index = 0; index < int(it->second.length)-1; index++)
+            for (auto index = 0; index < int(it->second.data.size())-1; index++)
             {
               co << std::uppercase << char(it->second.data[index]);
             }
@@ -165,7 +165,7 @@ void BLEPacket::printInfo(int debugLevel)
           }
 
           co << ANSI_COLOR_RESET << " [ " << ANSI_COLOR_CYAN;
-          for (auto index = 0; index < int(it->second.length)-1; index++)
+          for (auto index = 0; index < int(it->second.data.size()); index++)
           {
             co << std::hex << std::uppercase << std::setw(2) << std::setfill('0') << int(it->second.data[index])<<" ";
           }
