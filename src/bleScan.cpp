@@ -127,6 +127,10 @@ bool BLEScan::scan(BLEPacket *packet)
         {
           // every response starts with octets for length(00) and type(01).
           size_t data_len = info->data[current_offset];
+	  if (data_len == 0)
+	  {
+	    break;
+	  }
           if (current_offset + data_len + 1 > info->length)
           {
             std::cout << "data length is longer than packet length. " << int(data_len) << " + 1 > " << info->length << std::endl;
@@ -142,7 +146,7 @@ bool BLEScan::scan(BLEPacket *packet)
           current_offset += data_len+1;
         }
       }
-      packet->rssi = char(info->data[current_offset]);
+      packet->rssi = char(info->data[info->length - 1]);
       return true;
     }
   }

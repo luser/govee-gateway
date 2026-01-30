@@ -8,7 +8,6 @@ using namespace std;
 
 void GoveeData::decodeData(const std::vector<uint8_t>& data)
 {
-	std::cout << "decodeData: size: " << data.size() << std::endl;
 	if (data.size() == 9) {
 		// Govee_H5074_xxxx
 		int temp = ((signed char)(data[4]) << 8) | int(data[3]);
